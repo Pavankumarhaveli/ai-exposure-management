@@ -1,0 +1,74 @@
+{
+  "start": "Friday 13:00 UTC",
+  "cutoff_minutes": 120,
+  "slots": 2,
+  "friday_check_hours": 5,
+  "next_check_hours": 77,
+  "changes": [
+    {
+      "id": "A",
+      "service": "Card payments",
+      "target_hours": 5,
+      "ready": 132
+    },
+    {
+      "id": "B",
+      "service": "Account access",
+      "target_hours": 5,
+      "ready": 88
+    },
+    {
+      "id": "C",
+      "service": "Statement export",
+      "target_hours": 77,
+      "ready": 96
+    }
+  ],
+  "proof_minutes": 72,
+  "review_minutes": 35,
+  "approval_minutes": 25,
+  "scenarios": [
+    [
+      "Rules",
+      0,
+      0,
+      0,
+      true
+    ],
+    [
+      "AI summary",
+      18,
+      8,
+      0,
+      true
+    ],
+    [
+      "AI extraction",
+      32,
+      8,
+      0,
+      true
+    ],
+    [
+      "Extraction + rework",
+      32,
+      8,
+      13,
+      true
+    ],
+    [
+      "Structured feed",
+      24,
+      0,
+      0,
+      true
+    ],
+    [
+      "Check inconclusive",
+      32,
+      8,
+      0,
+      false
+    ]
+  ]
+}
