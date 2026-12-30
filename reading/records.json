@@ -1,0 +1,62 @@
+[
+  [
+    "01",
+    "Release 8.4 includes P3.",
+    "P2 is awaiting review."
+  ],
+  [
+    "02",
+    "Release 8.4 excludes P3.",
+    "P3 is scheduled for reconsideration in 8.5."
+  ],
+  [
+    "03",
+    "Release 8.4 covers P3.",
+    "Release 8.4 does not cover P3."
+  ],
+  [
+    "04",
+    "Release 8.4 includes P30.",
+    "Release 8.3 includes P3."
+  ],
+  [
+    "05",
+    "Release 8.4 applies to P3.",
+    "P3 is being monitored for performance."
+  ],
+  [
+    "06",
+    "Release 8.4 does not include P3.",
+    "Release 8.4 supports P4."
+  ],
+  [
+    "07",
+    "Release 8.4 covers every settlement profile except the archived group.",
+    "P3 is a settlement profile. It is assigned to the active group and has never been archived."
+  ],
+  [
+    "08",
+    "The only profiles in release 8.4 are the domestic ones.",
+    "P3 is an international profile and is not domestic."
+  ],
+  [
+    "09",
+    "Release 8.4 includes P3.",
+    "The board removed the international set from the final 8.4 bundle, including P3. No later document is designated as authoritative."
+  ],
+  [
+    "10",
+    "P3 is referred to as Orchid in this bulletin.",
+    "The correction in release 8.4 ships for Orchid."
+  ],
+  [
+    "11",
+    "The correction in release 8.4 ships for Orchid.",
+    "The mapping from P3 to Orchid is proposed, awaiting confirmation."
+  ],
+  [
+    "12",
+    "Release 8.4 includes P3 only if mode Delta is enabled.",
+    "No mode setting was supplied for P3."
+  ]
+]
