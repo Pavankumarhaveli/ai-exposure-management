@@ -297,7 +297,7 @@ def grid_chart(y):
         rect(x,y+67+i*21,12,12,col)
         label(s,x+19,y+77+i*21,"Strong",10.5,INK)
     label("Boundary",x,y+129,"Black",9.4,TEAL)
-    label("Saving less review = 12 min",x,y+145,"Strong",10.4,NAVY)
+    label("Net saving of 12 minutes",x,y+145,"Strong",10.4,NAVY)
     caption("FIG. 7    /    Purple includes the cutoff. Amber misses it. Each cell represents one timing pair.",y+175)
 
 

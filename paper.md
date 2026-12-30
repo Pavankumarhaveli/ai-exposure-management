@@ -6,15 +6,15 @@ A banking field guide to vulnerability and exposure management · @Pavankumarhav
 
 ## Who gets Friday?
 
-At 15:00 on Friday, a bank can approve two routine changes before the weekend. Three services need work. The security team says an AI assistant saved 24 minutes on the card payments review. The director has one question. Which customer service is better off by Monday?
+At 15:00 on Friday, a bank has two change slots left before the weekend. Three services need work. The team says AI saved 24 minutes on the card payments review. The director asks which service will be better off by Monday.
 
 ![The card fix is verified 72 hours earlier while statement export waits 72 hours longer. Both routes verify two changes on Friday.](preview/trade.png)
 
 ### The decision in this case
 
-In the exercise, give card payments the earlier slot, provided the statement team can still meet its commitment. Account access keeps its place. Both urgent services then finish on Friday. The statement export has no time to spare on Monday. Its owner needs to accept that dependency and arrange a fallback.
+Move card payments into Friday’s window if the statement team can still meet its commitment. Account access keeps its slot. Both urgent fixes then finish on Friday. The export team has no time to spare on Monday, so its owner needs a confirmed verification slot and a fallback.
 
-This is a fictional decision exercise. The timings are deliberately chosen to expose a trade-off. They are assumptions, not results of an AI trial. A structured supplier feed delivers the same outcome in the exercise.
+This fictional exercise tests when faster evidence review changes a real decision. All timings are assumed. A structured supplier feed ties the assisted route. A faster summary misses the deadline by two minutes.
 
 ### The question to put to an AI vendor
 
@@ -30,7 +30,7 @@ AI can help a maintainer find and fix real defects. The harder question for a ba
 
 Seven researchers reviewed findings after automated triage. The reduction to 99 private reports reflects selection and review. It cannot tell us the false-positive rate. The 14 released fixes were a snapshot on 15 November 2026. More could ship later.
 
-### Evidence that fixes do reach users
+### What maintainers can demonstrate
 
 Mozilla reported that Firefox 150 shipped fixes for 271 vulnerabilities identified in an AI evaluation [2]. Anthropic separately reported 85,077 issues through its opt-in programme and 21,337 publicly identifiable fixes by 15 December 2026 [3]. The latter count draws on public code and release records.
 
@@ -52,19 +52,19 @@ The Jupyter Security Council recorded 181 reports by 16 October 2026. Of those, 
 
 NIST reports a 263% increase in CVE submissions from 2020 to 2025 and describes prioritising which entries receive additional analysis [6]. Missing enrichment leaves a question open. It gives no reason to lower a service priority automatically.
 
-### A better weekly review
+### What changes when the response clock shrinks
 
-Put new distinct exposures, verified fixes and unresolved work by age on one page. Reconcile transfers, reopened cases and duplicates. Sample rejected reports for missed urgent conditions. Ask which business services dominate the oldest group and who owns the next action.
+Financial-sector guidance anticipates less time to act on exposed services [16, 17]. Rehearse a surge in credible reports while a supplier fix is pending. Assign an owner to the interim control and a deadline to check it. Keep new exposures, verified fixes and aged unresolved cases visible together. Sample rejected reports for urgent misses.
 
 ## Where AI earns a place
 
-An assistant can reduce the time people spend reading and comparing evidence. Its value depends on what follows the draft. These studies measure different steps and give a useful warning about choosing the wrong measure of success.
+An assistant can help people read and compare evidence. The studies below measure different steps. The distance between a useful draft and a verified change matters when deciding what to buy.
 
 | Reported result | Decision for the team |
 | --- | --- |
 | Code review [7] | GitHub reported medians of 28 minutes with Autofix and 90 manually for pull-request alerts. Measure deployment and verification separately. |
 | Duplicate work [8] | Microsoft reports about 45% fewer duplicates on one project using deterministic techniques. Give the rules baseline the same data and engineering attention. |
-| Prioritisation [9] | Across 384 cases, the best reported F1 score was 0.79 for exploitation and 0.43 for mission and wellbeing. Check business impact with the service owner. |
+| Prioritisation [9] | In 384 cases, the best F1 scores, combining precision and recall, were 0.79 for exploitation and 0.43 for mission and wellbeing. Check impact with the service owner. |
 | Queue reduction [10] | A hybrid research system selected 82 high-priority entries from 3,983 findings. Review a sample of what disappeared from view. |
 
 ### What the reviewer contributes
@@ -107,7 +107,7 @@ Card payments has a complete technical fix. The analyst must establish whether i
 
 > “I7 lists two routes. S4 covers the domestic route. S5 names P3, but uses ‘overseas’ where I7 says ‘international’. Confirm the terms refer to the same deployed profile and check the signed bundle identifier before approval.”
 
-This is an authored illustration of a useful response. No model produced or verified it. The assistant proposes a link and names the uncertainty. The reviewer checks an authoritative profile mapping, supplier provenance and build identity. If the mapping is absent, the case remains open.
+This sample was written for the case. No AI system was evaluated on these records. The assistant proposes a link and names the uncertainty. The reviewer checks an authoritative profile mapping, supplier provenance and build identity. If the mapping is absent, the case remains open.
 
 ### Where rules win
 
@@ -147,7 +147,7 @@ Before assigning C to Monday, the board needs a named owner, a confirmed verific
 
 ## How fragile is the result?
 
-Most estimates of time saved arrive as an average. A deadline creates a sharper question. How much of that saving survives review, and does the remaining time put a complete case in front of the board?
+A vendor might give you an average time saving. Ask how much survives review, and how often that is enough to put a complete case in front of the board.
 
 ![The grid tests every whole-minute preparation saving from 0 to 60 and review increase from 0 to 30. The boundary is a net saving of 12 minutes.](preview/grid.png)
 
@@ -161,7 +161,7 @@ Move the board to 15:12 and rules already qualify. Add a third slot and extracti
 
 > Compare the price of a better supplier feed, a later cutoff and extra verification capacity with the full cost of the assistant. The right investment depends on which constraint actually binds.
 
-## A slot is not a verified fix
+## When a deployment lacks proof
 
 Suppose the board selects A and B. The card change deploys, but the independent check covers only the domestic authoriser. The cross-border result is missing. What should the bank report on Friday evening?
 
@@ -235,6 +235,10 @@ The service owner runs the pilot on mixed supplier evidence. Keep restricted rec
 ### Third month   /   Choose what to scale
 
 Fund the simpler feed if it ties the outcome at lower total cost. Expand AI only where it changes a useful decision with acceptable errors and cost. If verification is the constraint, invest there. For entities subject to EU requirements, check the applicable supplier and remediation obligations independently [18].
+
+### Beyond the pilot   /   A service owner’s view
+
+A future dashboard should show the next feasible fix, the evidence it still needs and the work it would displace. Let an assistant prepare alternatives with cited sources. Give the service owner a way to reject the recommendation, explain why and see what the independent check eventually found.
 
 > Before the next change board, ask five questions. What became ready sooner? Which source supports it? Who waited longer? Did the change pass an independent check? Could a simpler process have delivered the same result?
 
