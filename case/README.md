@@ -4,7 +4,7 @@
 
 ## Boundary of the example
 
-All three service changes are fictional and already have a candidate fix. All durations, priorities, capacities and outcomes are assumptions. The calculation never calls a model or loads a scanner result. The assistant examples are proposed behaviours to test. The time values are chosen to reveal when the decision changes, with no empirical probability assigned.
+All three service changes are fictional and already have a candidate fix. All durations, priorities, capacities and outcomes are assumptions. The calculation never calls a model or loads a scanner result. The separate [reading exercise](../reading/README.md) scores actual responses to fictional text. It supplies no timing inputs. The time values are chosen to reveal when the decision changes, with no empirical probability assigned.
 
 ## One service changes its preparation route
 
@@ -31,7 +31,8 @@ The grid varies gross saving from 0 to 60 and extra review from 0 to 30 inclusiv
 - **Ready** is elapsed time before submission. **Selected** means the board booked the change. **Verified** requires independent Friday evidence. An inconclusive check uses the slot and remains open. The window cannot be backfilled at that point.
 - **A, B and C** in the results file are the hours each change stayed open until verification. The Friday check is at 18:00, five hours after start. The next check is Monday 18:00, 77 hours after start. The workshop can move Monday verification to 19:00 for all deferred work.
 - **Total** adds three elapsed durations. Two completed Friday changes yield 5 + 5 + 77 = 87. One yields 5 + 77 + 77 = 159. Three yield 15. Time to proof may differ from time to actual technical correction.
-- **On time** counts verification against each service’s target. A and B are due Friday at 18:00, C on Monday at 18:00. Delaying Monday by one hour causes C to miss its target in the assisted route. Both routes now meet two deadlines, with a different urgent service outcome.
+- **On time** counts verification against each service’s target. A and B are due Friday at 18:00, C on Monday at 18:00. Delaying Monday by one hour causes C to miss its target in the assisted route. Both routes now meet two deadlines and record 88 hours open. Rules leave A 73 hours late. Extraction leaves C one hour late.
+- **Urgent on time** (`urgent_on_time`) counts only A and B. The columns `late_A`, `late_B` and `late_C` report elapsed hours beyond each target, floored at zero. The workshop compares the booked and verified sets separately. Identical checks can hide a slot consumed by a failed change.
 
 The model assumes every outstanding item can be verified on Monday. A production backlog may persist longer. The unweighted total cannot measure business impact, exploitability, incident probability or loss. Cases needing emergency action fall outside the routine board.
 
@@ -42,6 +43,12 @@ The model assumes every outstanding item can be verified on Monday. A production
 3. Choose one slot. Funding speed for A pushes B, another urgent service, into Monday.
 4. Move the cutoff to 15:12. Rules alone qualify. A supplier feed also matches extraction at the original deadline.
 5. Check “Friday card check inconclusive”. Read the difference between booked and verified, then compare hours open.
+
+## Could the change fit even with instant drafting?
+
+The workshop includes a separate feasibility check. Enter the last evidence arrival and reviewer availability in minutes after Friday 13:00 UTC. If drafting took zero minutes, the earliest submission would be the later of these two inputs plus 35 minutes of review and 25 minutes of approval. Evidence arriving 61 minutes after the start puts submission at 15:01. The original cutoff is 15:00.
+
+Deployment, rollback margin and independent verification must also fit in the minutes from the cutoff to 18:00. Moving the cutoff to 15:12 leaves 168 minutes. A 180-minute safe change would still need another plan. The check leaves the three modelled schedules unchanged. The board must verify available capacity, ranking and authority separately.
 
 ## Reproduce from the repository root
 

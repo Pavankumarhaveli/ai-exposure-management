@@ -8,8 +8,8 @@
     "Pilot with human review and multiple selection steps. It supplies no false-positive rate or bank deployment count."
   ],
   [
-    "Mozilla",
-    "How AI helped Firefox fix 271 vulnerabilities",
+    "Bobby Holley, Mozilla",
+    "The zero-days are numbered",
     "2026 · Firefox 150 release, opening paragraphs",
     "https://blog.mozilla.org/en/firefox/privacy-security/ai-security-zero-day-vulnerabilities/",
     "Mozilla reports shipping fixes in Firefox 150 for 271 vulnerabilities found in an AI evaluation.",
@@ -20,7 +20,7 @@
     "OSS Scanner · Early results and updates",
     "2026 · Patch rates and footnote 2",
     "https://www.anthropic.com/research/oss-scanner-dec-2026",
-    "By 15 December the opt-in programme counted 85,077 reports and 21,337 publicly identifiable fixes.",
+    "Of 85,077 reports by 15 December, 21,337 matched public fixes. These are report counts.",
     "Vendor data matched by IDs in commits or releases and by code changes. Missing public evidence is not proof that a defect remained live."
   ],
   [
@@ -52,7 +52,7 @@
     "Found means fixed · Copilot Autofix",
     "2024 · Keep new vulnerabilities out of code",
     "https://github.blog/news-insights/product-news/secure-code-more-than-three-times-faster-with-copilot-autofix/",
-    "A beta comparison reports medians of 28 and 90 minutes for pull-request alert fixes.",
+    "GitHub reported 28 minutes to automatic commit versus 90 for manual alert resolution, both medians.",
     "The endpoint is a code change. Adoption and case selection could differ. The report does not measure verification on a running service."
   ],
   [
@@ -60,15 +60,15 @@
     "Three lessons from frontier AI vulnerability research",
     "2026 · Shift 1, duplicate findings",
     "https://www.microsoft.com/en-us/security/blog/2026/10/07/3-lessons-from-frontier-ai-vulnerability-research/",
-    "One internal project reports about 45% fewer duplicates using deterministic processing.",
+    "One project reported about 45% fewer duplicate findings in repeat scans using deterministic methods.",
     "A reason to compare against strong rules. The scale and number of observations are not specified."
   ],
   [
     "Al Haddad et al.",
     "Prompting the Priorities",
-    "Preprint · arXiv 2510.18508, §IV-A, figure 3",
+    "Preprint · arXiv 2510.18508, figure 3 and PDF p. 11",
     "https://arxiv.org/pdf/2510.18508#page=7",
-    "Across 384 cases the best F1 scores varied from 0.79 on exploitation to 0.43 on mission and wellbeing.",
+    "Across 384 cases, the best F1 scores were 0.79 for exploitation and 0.43 for a synthetic mission impact measure.",
     "F1 combines precision and recall. Benchmark labels are not evidence of business impact inside a real organisation."
   ],
   [
@@ -104,16 +104,16 @@
     "A framework for judging what has been validated. It does not supply the duration of any step in this case."
   ],
   [
-    "Google Cloud and Mandiant",
-    "A Blueprint for AI-Assisted Vulnerability Management",
+    "Jules Czarniak, Mandiant",
+    "Demystifying AI Exploits: A Blueprint for AI-Assisted Vulnerability Management",
     "Enterprise vulnerability management · Track 1",
     "https://cloud.google.com/blog/topics/threat-intelligence/ai-assisted-vulnerability-management",
     "The blueprint describes enterprise triage, combining context and reducing reviewer burden.",
     "Practitioner design guidance. This paper adds a fixed deadline, explicit displacement and a non-AI comparison."
   ],
   [
-    "Cloud Security Alliance Lab Space",
-    "The Disclosure Bottleneck",
+    "Cloud Security Alliance AI Safety Initiative",
+    "The Disclosure Bottleneck: When AI Discovery Outpaces Patch Consumption",
     "2026 · Executive summary and patch consumption capacity",
     "https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-vulnerability-disclosure-bottleneck-202611/",
     "The paper argues that the ability to absorb, test and deploy fixes can constrain progress.",

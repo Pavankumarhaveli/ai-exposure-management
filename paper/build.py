@@ -157,16 +157,18 @@ def frame(n, topic, title):
     label(title, M-1, 120, "Title", fit(title, "Title", 30.5, B), NAVY)
     line(M, 789, R, 789)
     name, link = "Research and case files", URL
-    if n in (3,4,5,15,16):
+    if n in (3,4,5,17,18):
         name,link="Evidence review",URL+"/blob/main/RESEARCH.md"
-    if n in (6,7,9,11):
+    if n in (6,7,10,12):
         name,link="Reproduce the calculation",URL+"/blob/main/case/README.md"
-    if n in (2,8,10):
+    if n == 8:
+        name,link="Inspect all twelve answers",URL+"/blob/main/reading/README.md"
+    if n in (2,9,11,14):
         name,link="Download the interactive exercise",URL+"/raw/refs/heads/main/workshop.zip"
-    if n in (12,13,14):
+    if n in (13,15,16):
         name,link="Use the pilot worksheet",URL+"/blob/main/pilot.md"
     label("Pavankumarhaveli    /    " + name, M, 810, "Strong", 9, TEAL, link=link)
-    label(f"{n:02}    /    16", R, 810, "Black", 9, SLATE, "right")
+    label(f"{n:02}    /    18", R, 810, "Black", 9, SLATE, "right")
 
 
 CROPS = {}
@@ -313,7 +315,30 @@ def check(y):
     caption("FIG. 8    /    Inconclusive verification leaves two changes open over the weekend.",y+138)
 
 
-FIGURES={"trade":(trade,138),"funnel":(funnel,149),"stock":(stock,125),"clock":(clock,139),
+def reading(y):
+    import csv
+    with (ROOT / "reading/comparison.csv").open(encoding="utf-8") as file:
+        rows = list(csv.reader(file))[1:]
+    cells = M+124
+    dw = 24.6
+    label("CASE", M, y+13, "Black", 9, SLATE)
+    label("EXACT", R-5, y+13, "Black", 9, SLATE, "right")
+    for j,row in enumerate(rows):
+        label(row[0],cells+j*dw+10,y+13,"Strong",9.3,SLATE,"center")
+    for i,name in enumerate(["Literal rules","AI   /   forward","AI   /   reverse"]):
+        yy = y+21+i*29
+        label(name,M,yy+15,"Strong",11,NAVY)
+        matches = 0
+        for j,row in enumerate(rows):
+            ok = row[1] == row[i+2]
+            matches += int(ok)
+            rect(cells+j*dw,yy,21,21,TEAL if ok else WARM)
+            label("=" if ok else "H",cells+j*dw+10.5,yy+14.5,"Black",11,WHITE if ok else COPPER,"center")
+        label(str(matches)+" / 12",R-5,yy+15,"Black",11,NAVY,"right")
+    caption("READING TEST    /    = matches the reference. H means the rule held a case the key classified.",y+123)
+
+
+FIGURES={"reading":(reading,127),"trade":(trade,138),"funnel":(funnel,149),"stock":(stock,125),"clock":(clock,139),
          "paths":(paths,195),"swap":(swap,166),"grid":(grid_chart,179),"check":(check,142)}
 
 
@@ -402,8 +427,8 @@ def section(n, topic, raw):
 def references():
     entries = json.loads((ROOT / "paper/sources.json").read_text(encoding="utf-8"))
     assert len(entries) == 20
-    for page, start in [(15,0),(16,10)]:
-        frame(page, "Annotated references    /    " + ("1 of 2" if page == 15 else "2 of 2"),
+    for page, start in [(17,0),(18,10)]:
+        frame(page, "Annotated references    /    " + ("1 of 2" if page == 17 else "2 of 2"),
               "Sources and further reading")
         label("Select a title to open its source. The research notes explain the selection and limits.",
               M,146,"Body",10.8,INK)
@@ -414,7 +439,7 @@ def references():
             x, limit = M+30, B-30
             meta = org + "     /     " + loc.replace("  /  ", "  ·  ")
             label(meta,x,y+14,"Strong",fit(meta,"Strong",9.3,limit,8.7),SLATE)
-            label(title,x,y+28,"Black",fit(title,"Black",10.35,limit,9.1),TEAL,link=link)
+            label(title,x,y+28,"Black",fit(title,"Black",10.35,limit,8.8),TEAL,link=link)
             h = paragraph(note,x,y+33,limit,"Body",9.5,11.4,INK,True)
             assert h <= 23, (title,h)
         label("Review method and source comparison",M,779,"Strong",9.4,TEAL,
@@ -427,8 +452,8 @@ if __name__ == "__main__":
     sections = md.split("\n## ")[1:]
     topics = ["Executive decision", "What the evidence shows", "Workload and measurement",
               "Human and AI performance", "Banking case", "Inside the evidence review",
-              "The deadline", "Capacity and consequence", "Sensitivity test",
-              "Verification", "Cloud posture", "Pilot design", "A 90-day plan"]
+              "Recorded AI responses", "The deadline", "Capacity and consequence", "Sensitivity test",
+              "Verification", "Cloud posture", "Feasibility check", "Pilot design", "A 90-day plan"]
     assert len(sections) == len(topics)
     cover()
     for num, (topic, raw) in enumerate(zip(topics,sections),2):

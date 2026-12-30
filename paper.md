@@ -6,21 +6,21 @@ A banking field guide to vulnerability and exposure management · @Pavankumarhav
 
 ## Who gets Friday?
 
-At 15:00 on Friday, a bank has two change slots left before the weekend. Three services need work. The team says AI saved 24 minutes on the card payments review. The director asks which service will be better off by Monday.
+At 15:00 on Friday, a fictional bank has two slots for three changes. Assume an AI assistant cuts preparation for card payments by 32 minutes and adds eight minutes of checking. The submission is ready 24 minutes earlier. What changes for the bank?
 
 ![The card fix is verified 72 hours earlier while statement export waits 72 hours longer. Both routes verify two changes on Friday.](preview/trade.png)
 
 ### The decision in this case
 
-Move card payments into Friday’s window if the statement team can still meet its commitment. Account access keeps its slot. Both urgent fixes then finish on Friday. The export team has no time to spare on Monday, so its owner needs a confirmed verification slot and a fallback.
+Reserve Friday for card payments and account access, the two urgent fixes. Before approving the swap, the change lead must confirm Monday’s verification slot and a fallback with the statement owner. If either is missing, escalate the conflict before the board decides.
 
-This fictional exercise tests when faster evidence review changes a real decision. All timings are assumed. A structured supplier feed ties the assisted route. A faster summary misses the deadline by two minutes.
+The example shifts when a fix is verified. It cannot establish a delay to customer statements. A structured supplier feed ties the assisted route, so test that option before buying AI. All schedule timings are illustrative.
 
 ### The question to put to an AI vendor
 
 > “Show me the last case your system got verified sooner. Which part of the work changed, what did the reviewer have to correct, and what happened to the next case in the queue?”
 
-Pages 3–5 assess the evidence. Pages 6–10 let you challenge the case. Pages 11–14 give you a cloud example, a pilot design and a decision card.
+Read the research on pages 3–5. Try the bank case and supplier reading test on pages 6–12. Pages 13–16 cover cloud exceptions, a feasibility check and the pilot decision.
 
 ## From a finding to a release
 
@@ -28,11 +28,11 @@ AI can help a maintainer find and fix real defects. The harder question for a ba
 
 ![The pilot reported 9,791 possible issues, 99 private reports, 55 fixes and 14 fixes in a release. Local deployment was unmeasured.](preview/funnel.png)
 
-Seven researchers reviewed findings after automated triage. The reduction to 99 private reports reflects selection and review. It cannot tell us the false-positive rate. The 14 released fixes were a snapshot on 15 November 2026. More could ship later.
+Seven researchers spent about two days per project checking findings after automated triage. The reduction to 99 private reports reflects selection and review. It cannot tell us the false-positive rate. The 14 released fixes were a snapshot on 15 November 2026. More could ship later.
 
 ### What maintainers can demonstrate
 
-Mozilla reported that Firefox 150 shipped fixes for 271 vulnerabilities identified in an AI evaluation [2]. Anthropic separately reported 85,077 issues through its opt-in programme and 21,337 publicly identifiable fixes by 15 December 2026 [3]. The latter count draws on public code and release records.
+Mozilla reported that Firefox 150 shipped fixes for 271 vulnerabilities identified in an AI evaluation [2]. Anthropic’s opt-in programme recorded 85,077 reports by 15 December 2026, of which 21,337 could be matched to public fixes [3]. Several reports can concern the same release.
 
 These are different projects, units and observation periods. Dividing one programme’s fixes by another’s reports would produce a meaningless comparison.
 
@@ -44,7 +44,7 @@ A resolution-time chart measures work that finished. It can improve while diffic
 
 ![HackerOne reported that mean resolution time fell from 135 to 62 days while the unresolved valid backlog rose 131 percent.](preview/stock.png)
 
-HackerOne reports both trends between 2024 and 2026 [5]. They can coexist if incoming work exceeds completed work, or if teams resolve a larger share of quick cases. The figures alone cannot identify the cause or isolate an AI effect.
+HackerOne reports both trends between 2024 and 2026 [5]. With a stable reporting scope, the backlog grows when more valid reports enter than leave. Closing more quick cases can separately pull down the average for completed work. The figures alone cannot identify the cause or isolate an AI effect.
 
 ### What enters the queue matters
 
@@ -62,9 +62,9 @@ An assistant can help people read and compare evidence. The studies below measur
 
 | Reported result | Decision for the team |
 | --- | --- |
-| Code review [7] | GitHub reported medians of 28 minutes with Autofix and 90 manually for pull-request alerts. Measure deployment and verification separately. |
-| Duplicate work [8] | Microsoft reports about 45% fewer duplicates on one project using deterministic techniques. Give the rules baseline the same data and engineering attention. |
-| Prioritisation [9] | In 384 cases, the best F1 scores, combining precision and recall, were 0.79 for exploitation and 0.43 for mission and wellbeing. Check impact with the service owner. |
+| Code review [7] | For pull-request alerts, GitHub reported a median 28 minutes to an automatic commit and 90 to manual resolution. Neither establishes a verified deployment. |
+| Duplicate work [8] | On one internal project, Microsoft reports about 45% fewer duplicates across repeat scans of the same code using deterministic methods. Test these first. |
+| Prioritisation [9] | In 384 cases, the best F1 scores, combining precision and recall, were 0.79 for exploitation and 0.43 for a synthetic measure of mission impact. Check real impact with the owner. |
 | Queue reduction [10] | A hybrid research system selected 82 high-priority entries from 3,983 findings. Review a sample of what disappeared from view. |
 
 ### What the reviewer contributes
@@ -75,7 +75,7 @@ In an incident-summary study, editors reported correcting factual errors at leas
 
 ## The bank’s Friday decision
 
-Three teams start at 13:00 UTC. Each needs one slot. The change board selects from complete submissions at 15:00, in the standing order A, B, C. Being first to submit confers no priority. Emergency changes use a separate route.
+Three teams start at 13:00 UTC. Each needs one slot. At 15:00 the board ranks complete submissions A, B, C. The model assumes the owners authorise the ranked plan. Teams must confirm that decision in practice. Emergency changes use a separate route.
 
 ![Card payments is ready at 15:12 using rules. Account access is ready at 14:28 and statement export at 14:36.](preview/clock.png)
 
@@ -107,11 +107,27 @@ Card payments has a complete technical fix. The analyst must establish whether i
 
 > “I7 lists two routes. S4 covers the domestic route. S5 names P3, but uses ‘overseas’ where I7 says ‘international’. Confirm the terms refer to the same deployed profile and check the signed bundle identifier before approval.”
 
-This sample was written for the case. No AI system was evaluated on these records. The assistant proposes a link and names the uncertainty. The reviewer checks an authoritative profile mapping, supplier provenance and build identity. If the mapping is absent, the case remains open.
+This sample illustrates the desired response. Page 8 tests a narrower reading task with separate records. The assistant proposes a link and names the uncertainty. The reviewer checks an authoritative profile mapping, supplier provenance and build identity. If the mapping is absent, the case remains open.
 
 ### Where rules win
 
 A stable supplier field linking profile ID, bundle and scope makes this comparison deterministic. Maintain that feed if it is dependable and less costly. Use language assistance for residual wording differences, with a source location for every proposed fact.
+
+## Can AI read the supplier evidence?
+
+Before assigning any time saving, test the reading task. We wrote 12 fictional two-line records about whether a correction covers profile P3 in release 8.4. We committed the prompt, expected answers and a literal rules comparator before collecting two AI responses.
+
+![Eight exact matches for literal rules. Both AI passes matched all twelve records. The comparator held four additional cases for review.](preview/reading.png)
+
+### What changed in the four cases?
+
+The comparator recognised explicit statements and held unfamiliar wording. The AI responses resolved a group exception, a group exclusion and a confirmed alias. They also flagged a conflict where the rule requested review. On a proposed alias, both routes correctly held the case. No route proposed coverage contrary to the key.
+
+### How to interpret the result
+
+Two fresh GPT-6 sessions read the same records in opposite order. Neither received the key. A match required the decision and supporting line IDs. These are 12 cases read twice. The same model family helped write the examples and the answer key. No independent human labelled them.
+
+> This is a demonstration of reading across two lines. The cautious rule kept the uncertain cases open. A better mapping table could close the gap. We measured neither reviewer effort nor production safety. The results do not supply the timings on the next page.
 
 ## Twelve minutes decide the weekend
 
@@ -139,11 +155,11 @@ The card team gains 72 hours. The statement team gives up exactly 72. Under the 
 
 ### Challenge the recommendation
 
-Move Monday verification to 19:00. Each route now records 88 hours open and meets two targets. With rules, the missed target is card payments. With extraction, it is statement export. The assisted route still protects both urgent commitments. Whether that is acceptable depends on the cost of delaying statements.
+Move Monday verification to 19:00. Each route now records 88 hours open and meets two targets. With rules, card verification is 73 hours late. With extraction, statement verification is one hour late. The assisted route still protects both urgent commitments. Whether that is acceptable depends on the cost of delaying statements.
 
 ### What a responsible handover includes
 
-Before assigning C to Monday, the board needs a named owner, a confirmed verification slot, the consequence of a late export and an escalation path. If statements have a binding earlier deadline, revisit the ordering or add capacity. An assistant cannot negotiate that trade on the service owner’s behalf.
+Before assigning C to Monday, the board needs a named owner, a confirmed verification slot, the consequence of a late export and an escalation path. If statements have a binding earlier deadline, revisit the ordering or add capacity. Keep the original commitment visible until its owner authorises any change.
 
 ## How fragile is the result?
 
@@ -157,7 +173,7 @@ The replay holds the board at 15:00, assumes no additional corrections and check
 
 ### Three ways to overturn the result
 
-Move the board to 15:12 and rules already qualify. Add a third slot and extraction can bring A forward without displacing C, reducing total hours open from 87 to 15. With just one slot, A pushes B, another urgent service, to Monday. Changing capacity changes the decision.
+At 15:12 rules qualify, but only 168 minutes remain for deployment, rollback margin and verification. Check feasibility first. Add a third slot and extraction can bring A forward without displacing C, reducing total hours open from 87 to 15. With just one slot, A pushes B, another urgent service, to Monday. Changing capacity changes the decision.
 
 > Compare the price of a better supplier feed, a later cutoff and extra verification capacity with the full cost of the assistant. The right investment depends on which constraint actually binds.
 
@@ -199,6 +215,26 @@ An assistant can point the reviewer to the phrase “last live export” in N3 a
 
 > Score the assistant on whether it identifies the missing proof and directs the request to the right owner. If the rule already generates that request, the assistant has added no measurable value here.
 
+## Would instant drafting help?
+
+Before paying for a faster assistant, give it an impossible advantage. Assume preparing the evidence takes no time. Can the team reach the board any earlier? If a different constraint still blocks the change, address it first.
+
+### Test the last ten urgent submissions
+
+Use ten consecutive cases from one queue, including misses. This is a quick diagnostic. It cannot estimate return on investment. Keep times in one zone and preserve the evidence available at each decision.
+
+| Gate | What the service owner checks |
+| --- | --- |
+| Inputs | When was the last essential record available? When could the reviewer start? Use the later time when review needs both. |
+| Decision | Add the shortest defensible review and approval time. Compare with the real cutoff. Does a slot exist after ranking the entire queue? |
+| Execution | Check the time remaining for rollout, rollback margin and independent verification. Who would wait longer if this fix moved? |
+
+### Two ways the assistant cannot help
+
+Suppose the final supplier record arrives at 14:01. Even with instant assembly, 35 minutes of review and 25 for approval put the submission at 15:01. Moving the board to 15:12 leaves 168 minutes until 18:00. A team needing 180 minutes for a safe change would still fall short.
+
+> If none of the ten could move, investigate the common blocker before funding this use case. If some could move, time the competing approaches on those cases. Retain all ten in the feasibility count.
+
 ## How to test the claim in your bank
 
 Set up a pilot on one service family. Keep production approvals under the existing process. Define what success and unacceptable error mean before anyone sees the results.
@@ -216,7 +252,7 @@ Give separate reviewers equivalent, time-bounded records. Randomise the review r
 | Opportunity cost | Name the displaced change and remaining time to its target. Track unresolved cases, rollbacks, failed checks and late handovers. |
 | Economics | Include licence, integration, review, quality control and data handling costs. Compare with the best feasible alternative. |
 
-Shadow results predict possible schedule changes. Only an approved live pilot can establish the observed service outcome. Record changes in workload, release calendars and staffing. A small pilot cannot rule out rare severe errors [19].
+A shadow comparison estimates what might move. Record actual verification in an approved live trial and check for changes in workload, calendars or staffing. A small trial cannot rule out rare severe errors [19].
 
 > Pause on an unsupported critical clearance, sensitive data leaving an approved boundary or missing independent verification. Preserve the record, investigate and return to the existing route.
 
@@ -244,6 +280,6 @@ A future dashboard should show the next feasible fix, the evidence it still need
 
 ---
 
-[Twenty annotated sources](RESEARCH.md) · [Run the workshop](workshop.zip) · [Pilot worksheet](pilot.md) · [Calculation method](case/README.md)
+[Supplier test and recorded answers](reading/README.md) · [Twenty annotated sources](RESEARCH.md) · [Run the workshop](workshop.zip) · [Pilot worksheet](pilot.md) · [Calculation method](case/README.md)
 
-Independent analysis using synthetic cases. No named institution has endorsed this publication. The model tests timing assumptions and does not run an AI service or establish compliance.
+Independent analysis using synthetic cases. No named institution has endorsed this publication. The timing model uses assumptions. The separate reading exercise scores saved AI responses. Neither establishes compliance.

@@ -30,6 +30,10 @@ Three observations would weaken the case for this investment. An existing feed d
 
 No timing in the model comes from these publications. A scanner alert, a report, a merge, a release, an incident and a verified service change are different units. Combining their percentages into an industry-wide effect would be misleading.
 
+## Evidence produced for this paper
+
+The [supplier reading exercise](reading/README.md) scores two saved responses against a key committed in advance. It tests whether a short, ambiguous record supports a specific conclusion. The author designed the examples, answer key and simple comparator. No human adjudicated the cases independently. The [Friday calculation](case/README.md) asks a separate question about elapsed time. It never uses the reading scores as an estimate of minutes saved.
+
 ## Annotated references
 
 ### 01 · GitHub and Microsoft
@@ -40,9 +44,9 @@ Six projects. The pilot records 9,791 leads, 99 reports, 55 fixes and 14 fixes r
 
 **Interpretation.** Pilot with human review and multiple selection steps. It supplies no false-positive rate or bank deployment count.
 
-### 02 · Mozilla
+### 02 · Bobby Holley, Mozilla
 
-[How AI helped Firefox fix 271 vulnerabilities](https://blog.mozilla.org/en/firefox/privacy-security/ai-security-zero-day-vulnerabilities/) · 2026 · Firefox 150 release, opening paragraphs
+[The zero-days are numbered](https://blog.mozilla.org/en/firefox/privacy-security/ai-security-zero-day-vulnerabilities/) · 2026 · Firefox 150 release, opening paragraphs
 
 Mozilla reports shipping fixes in Firefox 150 for 271 vulnerabilities found in an AI evaluation.
 
@@ -52,7 +56,7 @@ Mozilla reports shipping fixes in Firefox 150 for 271 vulnerabilities found in a
 
 [OSS Scanner · Early results and updates](https://www.anthropic.com/research/oss-scanner-dec-2026) · 2026 · Patch rates and footnote 2
 
-By 15 December the opt-in programme counted 85,077 reports and 21,337 publicly identifiable fixes.
+Of 85,077 reports by 15 December, 21,337 matched public fixes. These are report counts.
 
 **Interpretation.** Vendor data matched by IDs in commits or releases and by code changes. Missing public evidence is not proof that a defect remained live.
 
@@ -84,7 +88,7 @@ Submissions rose 263% between 2020 and 2025. NIST describes a shift to selective
 
 [Found means fixed · Copilot Autofix](https://github.blog/news-insights/product-news/secure-code-more-than-three-times-faster-with-copilot-autofix/) · 2024 · Keep new vulnerabilities out of code
 
-A beta comparison reports medians of 28 and 90 minutes for pull-request alert fixes.
+GitHub reported 28 minutes to automatic commit versus 90 for manual alert resolution, both medians.
 
 **Interpretation.** The endpoint is a code change. Adoption and case selection could differ. The report does not measure verification on a running service.
 
@@ -92,15 +96,15 @@ A beta comparison reports medians of 28 and 90 minutes for pull-request alert fi
 
 [Three lessons from frontier AI vulnerability research](https://www.microsoft.com/en-us/security/blog/2026/10/07/3-lessons-from-frontier-ai-vulnerability-research/) · 2026 · Shift 1, duplicate findings
 
-One internal project reports about 45% fewer duplicates using deterministic processing.
+One project reported about 45% fewer duplicate findings in repeat scans using deterministic methods.
 
 **Interpretation.** A reason to compare against strong rules. The scale and number of observations are not specified.
 
 ### 09 · Al Haddad et al.
 
-[Prompting the Priorities](https://arxiv.org/pdf/2510.18508#page=7) · Preprint · arXiv 2510.18508, §IV-A, figure 3
+[Prompting the Priorities](https://arxiv.org/pdf/2510.18508#page=7) · Preprint · arXiv 2510.18508, figure 3 and PDF p. 11
 
-Across 384 cases the best F1 scores varied from 0.79 on exploitation to 0.43 on mission and wellbeing.
+Across 384 cases, the best F1 scores were 0.79 for exploitation and 0.43 for a synthetic mission impact measure.
 
 **Interpretation.** F1 combines precision and recall. Benchmark labels are not evidence of business impact inside a real organisation.
 
@@ -136,17 +140,17 @@ A review of 53 studies distinguishes proposed actions from evidence of their sec
 
 **Interpretation.** A framework for judging what has been validated. It does not supply the duration of any step in this case.
 
-### 14 · Google Cloud and Mandiant
+### 14 · Jules Czarniak, Mandiant
 
-[A Blueprint for AI-Assisted Vulnerability Management](https://cloud.google.com/blog/topics/threat-intelligence/ai-assisted-vulnerability-management) · Enterprise vulnerability management · Track 1
+[Demystifying AI Exploits: A Blueprint for AI-Assisted Vulnerability Management](https://cloud.google.com/blog/topics/threat-intelligence/ai-assisted-vulnerability-management) · Enterprise vulnerability management · Track 1
 
 The blueprint describes enterprise triage, combining context and reducing reviewer burden.
 
 **Interpretation.** Practitioner design guidance. This paper adds a fixed deadline, explicit displacement and a non-AI comparison.
 
-### 15 · Cloud Security Alliance Lab Space
+### 15 · Cloud Security Alliance AI Safety Initiative
 
-[The Disclosure Bottleneck](https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-vulnerability-disclosure-bottleneck-202611/) · 2026 · Executive summary and patch consumption capacity
+[The Disclosure Bottleneck: When AI Discovery Outpaces Patch Consumption](https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-vulnerability-disclosure-bottleneck-202611/) · 2026 · Executive summary and patch consumption capacity
 
 The paper argues that the ability to absorb, test and deploy fixes can constrain progress.
 
