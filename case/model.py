@@ -7,12 +7,12 @@ ROOT = Path(__file__).resolve().parent
 CASE = json.loads((ROOT / "friday.json").read_text(encoding="utf-8"))
 
 
-def plan(saved=32, extra=8, rework=0, passes=True, *, slots=None, cutoff=None):
+def plan(saved=32, extra=8, rework=0, passes=True, *, slots=None, cutoff=None, monday_delay=0):
     """The change board allocates slots by A/B/C priority at the inclusive cutoff."""
     slots = CASE["slots"] if slots is None else slots
     cutoff = CASE["cutoff_minutes"] if cutoff is None else cutoff
     if not (0 <= saved <= CASE["proof_minutes"] and min(extra, rework) >= 0
-            and 1 <= slots <= 3 and 100 <= cutoff <= 160):
+            and monday_delay in (0, 1) and 1 <= slots <= 3 and 100 <= cutoff <= 160):
         raise ValueError("Outside exercise range")
     ready = {r["id"]: r["ready"] for r in CASE["changes"]}
     ready["A"] = (CASE["proof_minutes"] - saved + CASE["review_minutes"]
@@ -20,7 +20,7 @@ def plan(saved=32, extra=8, rework=0, passes=True, *, slots=None, cutoff=None):
     selected = [k for k,t in ready.items() if t <= cutoff][:slots]
     checked = [k for k in selected if k != "A" or passes]
     # A missed or inconclusive item is assumed independently verified on Monday.
-    hours = {k: CASE["friday_check_hours"] if k in checked else CASE["next_check_hours"]
+    hours = {k: CASE["friday_check_hours"] if k in checked else CASE["next_check_hours"] + monday_delay
              for k in ready}
     targets = sum(hours[c["id"]] <= c["target_hours"] for c in CASE["changes"])
     return dict(ready=ready["A"], selected="".join(selected), verified="".join(checked),

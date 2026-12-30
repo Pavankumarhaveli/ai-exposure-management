@@ -1,11 +1,12 @@
-name: Check the Friday scenarios
+name: Validate the interactive workshop
 on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  check:
+  publish:
+    if: github.repository == 'Pavankumarhaveli/ai-exposure-management'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -19,3 +20,19 @@ jobs:
         run: |
           python -m unittest discover -s case -v
           python case/model.py
+      - name: Install the publication tools
+        run: |
+          python -m pip install -r paper/requirements.txt
+      - name: Test the interactive exercise against the replay
+        run: python case/browser_check.py
+      - name: Publish verified pages on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- preview/workshop.png case/results.csv case/sensitivity.csv workshop.zip
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish verified white paper and page previews"
+          gh auth setup-git
+          git push origin HEAD:main

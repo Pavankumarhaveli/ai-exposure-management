@@ -65,6 +65,12 @@ class Friday(unittest.TestCase):
                     self.assertTrue(set(s["verified"]) <= set(s["selected"]))
                     self.assertEqual(s["total"],231-72*len(s["verified"]))
 
+    def test_monday_slips_one_hour(self):
+        rules, extract = plan(0,0,monday_delay=1),plan(monday_delay=1)
+        for row in (rules,extract):
+            self.assertEqual((row["total"],row["on_time"]),(88,2))
+        self.assertEqual((rules["verified"],extract["verified"]),("BC","AB"))
+
     def test_case_inputs(self):
         self.assertEqual(len(list(cases())),6)
         self.assertEqual(CASE["changes"][0]["ready"],plan(0,0)["ready"])

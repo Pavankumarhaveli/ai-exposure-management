@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The last change window | A Friday exercise</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2044;--blue:#4136aa;--paper:#f6f5ef;--sun:#ffcf52;--sub:#52556a;--rule:#d7d7df;--warm:#993e21}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:28px auto 50px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}
+.small,header{font-weight:750;text-transform:uppercase;font-size:12px;letter-spacing:.11em}
+header b:before{content:"";display:inline-block;background:var(--blue);width:22px;height:6px;vertical-align:middle;margin-right:9px}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,5vw,55px)/1.12 Georgia,serif;letter-spacing:-.025em}h2{font-size:18px;margin-bottom:12px}
+.lead{color:var(--sub);margin:7px 0 18px;max-width:85ch}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+button,select{font:inherit;font-size:14px;font-weight:650;background:white;color:var(--ink);border:1px solid #adadbe;border-radius:5px;cursor:pointer;padding:8px 12px}
+button[aria-pressed=true],button:hover{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b97001;outline-offset:3px}
+.grid{display:grid;grid-template-columns:315px minmax(0,1fr);gap:17px}
+aside,article{background:white;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+aside{padding:21px}label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;gap:4px}
+output{color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:7px 0 17px;accent-color:var(--blue);cursor:pointer}
+select{padding:7px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);flex:none}
+hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
+.hero{background:var(--ink);color:white;padding:21px 25px}
+.hero .small{color:var(--sun)}.hero h2{font:normal 31px/1.25 Georgia,serif;margin:6px 0}.hero p:last-child{font-size:15px;color:#ecedfc;min-height:2.8em}
+.data{padding:16px 24px 20px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:11px 6px;text-align:center;font-size:14px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}thead th{font-size:12px;color:var(--sub);font-weight:600}
+tr.highlight{background:#efedff}#compare td:first-child{font-weight:650}
+#schedule{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.service{padding:11px;border-left:4px solid var(--blue);background:#f4f3fa;font-size:13px}
+.service b,.service span{display:block}.service b{font-size:14px}.service span{margin-top:7px;font-weight:720;font-size:15px}
+.service.late{border-left-color:var(--warm);background:#fcf0e8}
+.service small{font-size:12px;color:var(--sub)}
+.notes,details{color:var(--sub);font-size:13px;margin-top:13px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details{border-top:1px solid var(--rule);padding:14px 0}details p{margin-top:9px;max-width:92ch}
+footer{font-size:12px;color:var(--sub);margin-top:8px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}header{font-size:10px}header span{text-align:right}main{margin-top:16px}.data,.hero{padding:16px}.hero h2{font-size:26px}table td,table th{font-size:12px;padding:8px 2px}#schedule{grid-template-columns:1fr}.service{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.service span{margin:0 0 0 auto}.service small{width:100%}aside{padding:16px}}
+@media print{nav{display:none}body{background:white}.hero{background:white;color:var(--ink)}.hero p:last-child,.hero .small{color:var(--ink)}}
+</style>
+<main>
+<header><b>Exposure management</b><span>Banking exercise &nbsp; / &nbsp; 01</span></header>
+<h1>Which fix makes Friday?</h1>
+<p class="lead">Three changes compete for a limited window. Adjust the time saved on card payments, then check who waits until Monday. Every number here is an assumption.</p>
+<nav aria-label="Load an example" id="presets"></nav>
+<div class="grid">
+<aside>
+<h2>Change the assumptions</h2>
+<label for="saved">Preparation saved <output id="sv"></output></label><input id="saved" type="range" min="0" max="60" value="32">
+<label for="extra">Extra review <output id="ex"></output></label><input id="extra" type="range" min="0" max="30" value="8">
+<label for="rework">Corrections <output id="rw"></output></label><input id="rework" type="range" min="0" max="40" value="0">
+<label for="deadline">Friday cutoff · UTC <output id="cut"></output></label><input id="deadline" type="range" min="100" max="160" value="120">
+<label for="capacity">Friday slots<select id="capacity"><option>1</option><option selected>2</option><option>3</option></select></label>
+<hr>
+<label for="failure">Friday card check inconclusive<input type="checkbox" id="failure"></label>
+<label for="late">Monday slips by one hour<input type="checkbox" id="late"></label>
+<p class="notes">The same deadline, capacity and check apply to every route. All outstanding work is assumed verified on Monday.</p>
+</aside>
+<article aria-live="polite">
+<div class="hero"><p id="kicker" class="small"></p><h2 id="headline"></h2><p id="effect"></p></div>
+<div class="data">
+<table aria-label="Comparison by approach"><thead><tr><th>Approach</th><th>A ready</th><th>Booked</th><th>Verified Fri</th><th>On time</th><th>Open h</th></tr></thead><tbody id="compare"></tbody></table>
+<div id="schedule"></div>
+<p class="notes" id="threshold"></p>
+</div>
+</article>
+</div>
+<details><summary>How to read the comparison</summary>
+<p>The independent teams start at 13:00 UTC. A needs 72 minutes to assemble evidence, 35 to check it and 25 for approval. An assumed structured feed saves 24 minutes without additional review. B needs 88 minutes and C needs 96. At the cutoff the board takes ready changes in A, B, C order. A and B are due Friday. C is due Monday.</p>
+<p>A positive check is recorded at 18:00 UTC on Friday or Monday, or 19:00 for a delayed Monday. Open hours sum the three elapsed times from Friday 13:00 until verification. The measure is unweighted. A failed or missing check leaves a change open. The fictional Monday team can finish every remaining change. Any emergency follows a separate process.</p>
+<p>Try 12 and then 13 minutes of corrections after choosing Extraction. Try a third slot. Finally make the check inconclusive. Which control would you fund first?</p>
+</details>
+<footer>The last change window &nbsp; / &nbsp; @Pavankumarhaveli &nbsp; · &nbsp; Synthetic exercise. No network requests, model calls or saved inputs.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value);
+const presets=[["Extraction",32,8,0,2,false],["Summary",18,8,0,2,false],["Late correction",32,8,13,2,false],["Extra slot",32,8,0,3,false],["Missing proof",32,8,0,2,true],["Monday slips",32,8,0,2,false,120,true],["Rules catch up",32,8,0,2,false,132]];
+const clock=m=>Math.floor((780+m)/60)+":"+String((780+m)%60).padStart(2,"0");
+function schedule(ready){
+ const selected=["A","B","C"].filter((k,i)=>[ready,88,96][i]<=val("deadline")).slice(0,val("capacity"));
+ const verified=selected.filter(k=>k!=="A"||!el("failure").checked);
+ const hours=["A","B","C"].map(k=>verified.includes(k)?5:77+Number(el("late").checked));
+ return {ready,selected:selected.join(""),verified:verified.join(""),hours,total:hours.reduce((a,b)=>a+b,0),onTime:hours.filter((h,i)=>h<=[5,5,77][i]).length};
+}
+function draw(chosen=""){
+ for(const b of el("presets").children)b.setAttribute("aria-pressed",b.textContent===chosen);
+ const saved=val("saved"), extra=val("extra"), rework=val("rework"), cap=val("deadline");
+ for(const [id,v] of [["sv",saved],["ex",extra],["rw",rework]]) el(id).textContent=v+" min";
+ el("cut").textContent=clock(cap);
+ const baseline=schedule(132), current=schedule(132-saved+extra+rework), standard=schedule(108);
+ const gain=baseline.hours[0]-current.hours[0], diff=cap-current.ready;
+ const lost=["A","B","C"].filter((k,i)=>baseline.hours[i]<current.hours[i]);
+ el("kicker").textContent="Card payments   /   "+(diff===0?"At the cutoff":Math.abs(diff)+" min "+(diff>0?"early":"late"));
+ el("headline").textContent=gain>0?"Card payments gains "+gain+" hours":gain<0?"Card payments loses "+Math.abs(gain)+" hours":"Card verification stays on the same day";
+ let reason=lost.length?"Later verification for "+lost.join(", ")+". ":"No service waits longer. ";
+ if(current.selected.includes("A")&&!current.verified.includes("A"))reason="A used a slot but remains unverified. "+reason;
+ const delta=current.total-baseline.total;
+ el("effect").textContent=reason+(delta===0?"Total hours open are unchanged.":Math.abs(delta)+" "+(delta>0?"more":"fewer")+" hours open across the three changes.")+(standard.verified===current.verified?" The structured feed matches this result.":"");
+ el("compare").innerHTML=[["Rules",baseline],["AI assisted",current],["Structured feed",standard]].map(([name,r],i)=>'<tr class="'+(i===1?"highlight":"")+'"><td>'+name+'</td><td>'+clock(r.ready)+'</td><td>'+r.selected+'</td><td>'+(r.verified||"None")+'</td><td>'+r.onTime+'/3</td><td>'+r.total+'</td></tr>').join("");
+ el("schedule").innerHTML=["A · Cards","B · Access","C · Statements"].map((s,i)=>{let h=current.hours[i],late=h>[5,5,77][i];return '<div class="service '+(late?"late":"")+'"><b>'+s+'</b><span>'+(h===5?"Fri 18:00":h===78?"Mon 19:00":"Mon 18:00")+'</span><small>'+(late?"Misses target":"Within target")+' · '+h+' h</small></div>'}).join("");
+ el("threshold").textContent="AI route · Ready in "+current.ready+" minutes. "+(132>cap?"A needs a net saving of "+(132-cap)+" minutes.":"Rules already meet the cutoff.")+" Open hours end at independent verification. They do not measure expected loss.";
+}
+presets.forEach(([name,s,e,r,n,f,d=120,late=false])=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{for(const [k,v] of Object.entries({saved:s,extra:e,rework:r,capacity:n,deadline:d}))el(k).value=v;el("failure").checked=f;el("late").checked=late;draw(name)};el("presets").append(b)});
+document.querySelectorAll("input,select").forEach(n=>n.addEventListener("input",()=>draw()));draw("Extraction");
+</script>
+</html>
