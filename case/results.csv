@@ -1,7 +1,7 @@
-approach,ready,selected,verified,A,B,C,total,on_time
-Rules,132,BC,BC,77,5,5,87,2
-AI summary,122,BC,BC,77,5,5,87,2
-AI extraction,108,AB,AB,5,5,77,87,3
-Extraction + rework,121,BC,BC,77,5,5,87,2
-Structured feed,108,AB,AB,5,5,77,87,3
-Check inconclusive,108,AB,B,77,5,77,159,2
+approach,ready,selected,verified,A,B,C,total,on_time,urgent_on_time,late_A,late_B,late_C
+Rules,132,BC,BC,77,5,5,87,2,1,72,0,0
+AI summary,122,BC,BC,77,5,5,87,2,1,72,0,0
+AI extraction,108,AB,AB,5,5,77,87,3,2,0,0,0
+Extraction + rework,121,BC,BC,77,5,5,87,2,1,72,0,0
+Structured feed,108,AB,AB,5,5,77,87,3,2,0,0,0
+Check inconclusive,108,AB,B,77,5,77,159,2,1,72,0,0
