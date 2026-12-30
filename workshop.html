@@ -38,6 +38,14 @@ tr.highlight{background:#efedff}#compare td:first-child{font-weight:650}
 .service.late{border-left-color:var(--warm);background:#fcf0e8}
 .service small{font-size:12px;color:var(--sub)}
 .notes,details{color:var(--sub);font-size:13px;margin-top:13px}
+.board{margin-top:14px;border:1px solid var(--rule);padding:10px 12px;font-size:14px;line-height:1.5}.board b{font-size:13px;color:var(--blue)}.board strong{color:var(--warm)}
+.details-cell{font-size:12px;display:block;color:var(--sub)}
+#screen{padding:16px 20px;border:1px solid var(--rule);border-radius:8px;margin-top:18px;background:white}
+#screen h2{margin:0 0 6px}
+#screen .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:18px;margin:14px 0}
+#screen input{width:70px;padding:6px;border:1px solid #9296ac;font:inherit;color:var(--ink);border-radius:4px}
+#screen p{font-size:14px}#screen #zero{font-weight:700;color:var(--blue)}
+@media(max-width:460px){.data{padding-left:9px!important;padding-right:9px!important}td,th{overflow-wrap:anywhere}.details-cell{font-size:11px}.service span{font-size:14px}.service b{font-size:13px}}
 summary{cursor:pointer;font-weight:700;color:var(--blue)}
 details{border-top:1px solid var(--rule);padding:14px 0}details p{margin-top:9px;max-width:92ch}
 footer{font-size:12px;color:var(--sub);margin-top:8px}
@@ -47,7 +55,7 @@ footer{font-size:12px;color:var(--sub);margin-top:8px}
 <main>
 <header><b>Exposure management</b><span>Banking exercise &nbsp; / &nbsp; 01</span></header>
 <h1>Which fix makes Friday?</h1>
-<p class="lead">Three changes compete for a limited window. Adjust the time saved on card payments, then check who waits until Monday. Every number here is an assumption.</p>
+<p class="lead">Three changes compete for a limited window. Adjust the time saved on card payments, then check who waits until Monday. These timings are fictional. Only verification dates move here. No customer disruption is assumed.</p>
 <nav aria-label="Load an example" id="presets"></nav>
 <div class="grid">
 <aside>
@@ -60,17 +68,29 @@ footer{font-size:12px;color:var(--sub);margin-top:8px}
 <hr>
 <label for="failure">Friday card check inconclusive<input type="checkbox" id="failure"></label>
 <label for="late">Monday slips by one hour<input type="checkbox" id="late"></label>
-<p class="notes">The same deadline, capacity and check apply to every route. All outstanding work is assumed verified on Monday.</p>
+<p class="notes">The board ranks ready submissions A, B, C. Every route uses the same slots, deadlines and checks. Scheduled work still needs owner approval.</p>
 </aside>
 <article aria-live="polite">
 <div class="hero"><p id="kicker" class="small"></p><h2 id="headline"></h2><p id="effect"></p></div>
 <div class="data">
 <table aria-label="Comparison by approach"><thead><tr><th>Approach</th><th>A ready</th><th>Booked</th><th>Verified Fri</th><th>On time</th><th>Open h</th></tr></thead><tbody id="compare"></tbody></table>
 <div id="schedule"></div>
+<div class="board" id="board"></div>
 <p class="notes" id="threshold"></p>
 </div>
 </article>
 </div>
+<section id="screen">
+<h2>Before you buy · Could zero drafting time change the outcome?</h2>
+<p>Use one fictional card case. Enter minutes after 13:00 for the first two inputs. Change the cutoff and slots above. These constraints screen the schedule without changing the table.</p>
+<div class="row">
+<label for="lastEvidence">Evidence ready <input id="lastEvidence" type="number" min="0" max="300" step="1" value="0"></label>
+<label for="reviewer">Reviewer free <input id="reviewer" type="number" min="0" max="300" step="1" value="0"></label>
+<label for="reserve">Safe run time <input id="reserve" type="number" min="0" max="300" step="1" value="180"></label>
+</div>
+<p aria-live="polite" id="zero"></p>
+<p class="notes">The earliest possible submission still needs 35 minutes of review and 25 for approval. Safe run time includes deployment, rollback margin and independent verification. Passing this test only establishes that a Friday submission is possible.</p>
+</section>
 <details><summary>How to read the comparison</summary>
 <p>The independent teams start at 13:00 UTC. A needs 72 minutes to assemble evidence, 35 to check it and 25 for approval. An assumed structured feed saves 24 minutes without additional review. B needs 88 minutes and C needs 96. At the cutoff the board takes ready changes in A, B, C order. A and B are due Friday. C is due Monday.</p>
 <p>A positive check is recorded at 18:00 UTC on Friday or Monday, or 19:00 for a delayed Monday. Open hours sum the three elapsed times from Friday 13:00 until verification. The measure is unweighted. A failed or missing check leaves a change open. The fictional Monday team can finish every remaining change. Any emergency follows a separate process.</p>
@@ -80,7 +100,7 @@ footer{font-size:12px;color:var(--sub);margin-top:8px}
 </main>
 <script>
 const el=id=>document.getElementById(id), val=id=>Number(el(id).value);
-const presets=[["Extraction",32,8,0,2,false],["Summary",18,8,0,2,false],["Late correction",32,8,13,2,false],["Extra slot",32,8,0,3,false],["Missing proof",32,8,0,2,true],["Monday slips",32,8,0,2,false,120,true],["Rules catch up",32,8,0,2,false,132]];
+const presets=[["Extraction",32,8,0,2,false],["Summary",18,8,0,2,false],["Late correction",32,8,13,2,false],["Extra slot",32,8,0,3,false],["Missing proof",32,8,0,2,true],["Monday slips",32,8,0,2,false,120,true],["Later cutoff",32,8,0,2,false,132]];
 const clock=m=>Math.floor((780+m)/60)+":"+String((780+m)%60).padStart(2,"0");
 function schedule(ready){
  const selected=["A","B","C"].filter((k,i)=>[ready,88,96][i]<=val("deadline")).slice(0,val("capacity"));
@@ -96,17 +116,33 @@ function draw(chosen=""){
  const baseline=schedule(132), current=schedule(132-saved+extra+rework), standard=schedule(108);
  const gain=baseline.hours[0]-current.hours[0], diff=cap-current.ready;
  const lost=["A","B","C"].filter((k,i)=>baseline.hours[i]<current.hours[i]);
- el("kicker").textContent="Card payments   /   "+(diff===0?"At the cutoff":Math.abs(diff)+" min "+(diff>0?"early":"late"));
- el("headline").textContent=gain>0?"Card payments gains "+gain+" hours":gain<0?"Card payments loses "+Math.abs(gain)+" hours":"Card verification stays on the same day";
- let reason=lost.length?"Later verification for "+lost.join(", ")+". ":"No service waits longer. ";
+ const net=132-current.ready;
+ el("kicker").textContent="Cards · "+Math.abs(net)+" min "+(net>=0?"net saving":"net delay")+"   /   "+(diff===0?"at cutoff":Math.abs(diff)+" min "+(diff>0?"before cutoff":"after cutoff"));
+ el("headline").textContent=gain>0?"Card fix verified "+gain+" hours earlier":gain<0?"Card fix verified "+Math.abs(gain)+" hours later":"Card verification stays on the same day";
+ let reason=lost.length?"Later verification for "+lost.map(k=>({A:"card payments",B:"account access",C:"statement export"})[k]).join(", ")+". ":"No change waits longer for verification. ";
  if(current.selected.includes("A")&&!current.verified.includes("A"))reason="A used a slot but remains unverified. "+reason;
  const delta=current.total-baseline.total;
- el("effect").textContent=reason+(delta===0?"Total hours open are unchanged.":Math.abs(delta)+" "+(delta>0?"more":"fewer")+" hours open across the three changes.")+(standard.verified===current.verified?" The structured feed matches this result.":"");
- el("compare").innerHTML=[["Rules",baseline],["AI assisted",current],["Structured feed",standard]].map(([name,r],i)=>'<tr class="'+(i===1?"highlight":"")+'"><td>'+name+'</td><td>'+clock(r.ready)+'</td><td>'+r.selected+'</td><td>'+(r.verified||"None")+'</td><td>'+r.onTime+'/3</td><td>'+r.total+'</td></tr>').join("");
- el("schedule").innerHTML=["A · Cards","B · Access","C · Statements"].map((s,i)=>{let h=current.hours[i],late=h>[5,5,77][i];return '<div class="service '+(late?"late":"")+'"><b>'+s+'</b><span>'+(h===5?"Fri 18:00":h===78?"Mon 19:00":"Mon 18:00")+'</span><small>'+(late?"Misses target":"Within target")+' · '+h+' h</small></div>'}).join("");
- el("threshold").textContent="AI route · Ready in "+current.ready+" minutes. "+(132>cap?"A needs a net saving of "+(132-cap)+" minutes.":"Rules already meet the cutoff.")+" Open hours end at independent verification. They do not measure expected loss.";
+ el("effect").textContent=reason+(delta===0?"Total hours open are unchanged.":Math.abs(delta)+" "+(delta>0?"more":"fewer")+" hours open across the three changes.")+(standard.verified!==current.verified?" The feed verifies a different set.":standard.selected!==current.selected?" The feed verifies the same set but books different slots.":" The feed matches bookings and verification.");
+ el("compare").innerHTML=[["Rules",baseline],["AI assisted",current],["Structured feed",standard]].map(([name,r],i)=>'<tr class="'+(i===1?"highlight":"")+'"><td>'+name+'</td><td>'+clock(r.ready)+'</td><td>'+r.selected+'</td><td>'+(r.verified||"None")+'</td><td>'+r.onTime+'/3<span class="details-cell">'+[0,1].filter(j=>r.hours[j]===5).length+'/2 urgent</span></td><td>'+r.total+'</td></tr>').join("");
+ const due=[5,5,77], labels=["A · Cards","B · Access","C · Statements"];
+ el("schedule").innerHTML=labels.map((s,i)=>{
+   const h=current.hours[i],late=h-due[i];
+   return '<div class="service '+(late>0?"late":"")+'"><b>'+s+'</b><span>'+(h===5?"Fri 18:00":h===78?"Mon 19:00":"Mon 18:00")+'</span><small>Due '+(i<2?"Fri":"Mon")+' 18:00 UTC<br>'+(late>0?late+" h overdue":late<0?-late+" h to spare":"No time to spare")+'</small></div>'
+ }).join("");
+ const delays=r=>r.hours.flatMap((h,i)=>h>due[i]?["ABC"[i]+" "+(h-due[i])+" h late"]:[]).join(", ")||"all on time";
+ const action=current.hours[2]>77?"Escalate the statement deadline now.":current.hours[2]===77?"Confirm the statement owner, Monday slot and fallback before sign-off.":"Preserve independent verification for every route.";
+ el("board").innerHTML="<b>Rules</b> · "+delays(baseline)+" &nbsp; <b>AI assisted</b> · "+delays(current)+"<br>"+(current.hours[0]>5||current.hours[1]>5?"<strong>Escalate missed urgent targets.</strong> ":"")+action;
+ el("threshold").textContent="Card submission · "+(72-saved)+" min assembly + "+(35+extra)+" review + "+rework+" correction + 25 approval = "+current.ready+" min. Open hours end at verification.";
+ const inputs=["lastEvidence","reviewer","reserve"].map(id=>el(id));
+ if(inputs.some(n=>!n.value||!n.validity.valid)){el("zero").textContent="Use whole minutes between 0 and 300.";return;}
+ const earliest=Math.max(val("lastEvidence"),val("reviewer"))+60, slack=300-cap-val("reserve");
+ const why=[];
+ if(earliest>cap)why.push("Even instant preparation misses by "+(earliest-cap)+" min.");
+ if(slack<0)why.push("The board leaves "+(300-cap)+" min to verify, "+(-slack)+" min short of the safe run time.");
+ if(!why.length)why.push(cap>=132&&Math.max(val("lastEvidence")+72,val("reviewer"))+60<=cap?"Rules already fit the timing constraints.":"A faster submission could matter. Confirm real effort and displaced work.");
+ el("zero").textContent="Earliest submission "+clock(earliest)+" UTC. "+why.join(" ");
 }
-presets.forEach(([name,s,e,r,n,f,d=120,late=false])=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{for(const [k,v] of Object.entries({saved:s,extra:e,rework:r,capacity:n,deadline:d}))el(k).value=v;el("failure").checked=f;el("late").checked=late;draw(name)};el("presets").append(b)});
+presets.forEach(([name,s,e,r,n,f,d=120,late=false])=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{for(const [k,v] of Object.entries({saved:s,extra:e,rework:r,capacity:n,deadline:d}))el(k).value=v;el("failure").checked=f;el("late").checked=late;el("reviewer").value=0;el("lastEvidence").value=0;el("reserve").value=180;draw(name)};el("presets").append(b)});
 document.querySelectorAll("input,select").forEach(n=>n.addEventListener("input",()=>draw()));draw("Extraction");
 </script>
 </html>

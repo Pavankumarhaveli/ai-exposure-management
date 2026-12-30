@@ -5,7 +5,8 @@ from model import CASE, plan, cases, grid
 class Friday(unittest.TestCase):
     def test_baseline(self):
         self.assertEqual(plan(0,0),dict(ready=132,selected="BC",verified="BC",
-                                        A=77,B=5,C=5,total=87,on_time=2))
+                                        A=77,B=5,C=5,total=87,on_time=2,urgent_on_time=1,
+                                        late_A=72,late_B=0,late_C=0))
 
     def test_faster_summary_same_schedule(self):
         original, summary = plan(0,0), plan(18,8)
@@ -28,7 +29,8 @@ class Friday(unittest.TestCase):
 
     def test_inconclusive_stays_open(self):
         self.assertEqual(plan(passes=False),dict(ready=108,selected="AB",verified="B",
-                                                  A=77,B=5,C=77,total=159,on_time=2))
+                                                  A=77,B=5,C=77,total=159,on_time=2,urgent_on_time=1,
+                                                  late_A=72,late_B=0,late_C=0))
 
     def test_unfilled_slot(self):
         self.assertEqual(plan(slots=3)["total"],15)
@@ -70,6 +72,26 @@ class Friday(unittest.TestCase):
         for row in (rules,extract):
             self.assertEqual((row["total"],row["on_time"]),(88,2))
         self.assertEqual((rules["verified"],extract["verified"]),("BC","AB"))
+
+    def test_equal_counts_different_costs(self):
+        rules, ai = plan(0,0,monday_delay=1), plan(monday_delay=1)
+        self.assertEqual((rules["late_A"], rules["urgent_on_time"]), (73,1))
+        self.assertEqual((ai["late_C"], ai["urgent_on_time"]), (1,2))
+
+    def test_unverified_only_slot(self):
+        r = plan(slots=1, passes=False)
+        self.assertEqual((r["selected"],r["verified"],r["total"],r["on_time"]),("A","",231,1))
+
+    def test_tied_verifications_different_bookings(self):
+        ai, feed = plan(slots=3, rework=13, passes=False), plan(24,0,slots=3,passes=False)
+        self.assertEqual(ai["verified"],feed["verified"])
+        self.assertNotEqual(ai["selected"],feed["selected"])
+
+    def test_reject_unrepresentable_inputs(self):
+        for args in [dict(extra=5000),dict(saved=61),dict(rework=41),dict(cutoff=100.5),
+                     dict(passes=1),dict(monday_delay=True),dict(slots=2.5)]:
+            with self.assertRaises(ValueError):
+                plan(**args)
 
     def test_case_inputs(self):
         self.assertEqual(len(list(cases())),6)

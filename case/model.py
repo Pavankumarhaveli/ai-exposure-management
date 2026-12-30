@@ -11,7 +11,9 @@ def plan(saved=32, extra=8, rework=0, passes=True, *, slots=None, cutoff=None, m
     """The change board allocates slots by A/B/C priority at the inclusive cutoff."""
     slots = CASE["slots"] if slots is None else slots
     cutoff = CASE["cutoff_minutes"] if cutoff is None else cutoff
-    if not (0 <= saved <= CASE["proof_minutes"] and min(extra, rework) >= 0
+    values = (saved, extra, rework, slots, cutoff, monday_delay)
+    if not (all(type(x) is int for x in values) and type(passes) is bool
+            and 0 <= saved <= 60 and 0 <= extra <= 30 and 0 <= rework <= 40
             and monday_delay in (0, 1) and 1 <= slots <= 3 and 100 <= cutoff <= 160):
         raise ValueError("Outside exercise range")
     ready = {r["id"]: r["ready"] for r in CASE["changes"]}
@@ -23,8 +25,11 @@ def plan(saved=32, extra=8, rework=0, passes=True, *, slots=None, cutoff=None, m
     hours = {k: CASE["friday_check_hours"] if k in checked else CASE["next_check_hours"] + monday_delay
              for k in ready}
     targets = sum(hours[c["id"]] <= c["target_hours"] for c in CASE["changes"])
+    overdue = {r["id"]:max(0, hours[r["id"]] - r["target_hours"]) for r in CASE["changes"]}
     return dict(ready=ready["A"], selected="".join(selected), verified="".join(checked),
-                **hours, total=sum(hours.values()), on_time=targets)
+                **hours, total=sum(hours.values()), on_time=targets,
+                urgent_on_time=sum(overdue[k] == 0 for k in "AB"),
+                late_A=overdue["A"], late_B=overdue["B"], late_C=overdue["C"])
 
 
 def cases():
