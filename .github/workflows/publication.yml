@@ -1,4 +1,4 @@
-name: Validate the interactive workshop
+name: Build and verify the white paper
 on:
   push:
     branches: [main]
@@ -22,14 +22,20 @@ jobs:
           python case/model.py
       - name: Install the publication tools
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-lato fonts-liberation2 poppler-utils
           python -m pip install -r paper/requirements.txt
       - name: Test the interactive exercise against the replay
         run: python case/browser_check.py
+      - name: Typeset the PDF
+        run: python paper/build.py
+      - name: Check page content, references and previews
+        run: python paper/verify.py
       - name: Publish verified pages on main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- preview/workshop.png case/results.csv case/sensitivity.csv workshop.zip
+          git add -- the-last-change-window.pdf preview/*.png preview/pages-*.jpg case/results.csv case/sensitivity.csv workshop.zip
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
